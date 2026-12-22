@@ -5,7 +5,7 @@
       "file": "nova:font/nova_mark.png",
       "ascent": 7,
       "height": 8,
-      "chars": ["\\uE000"]
+      "chars": [""]
     }
   ]
 }
