@@ -36,8 +36,6 @@ public final class NovaTAB extends JavaPlugin implements Listener {
         return Component.text(" \n")
                 .append(gradient("          NOVA SMP          "))
                 .append(Component.text("\n"))
-                .append(Component.text("       SURVIVAL NETWORK       ", TextColor.color(0xE7B5A7)))
-                .append(Component.text("\n"))
                 .append(gradient(" " + RULE + " "));
     }
 
