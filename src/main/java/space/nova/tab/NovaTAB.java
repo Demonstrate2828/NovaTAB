@@ -58,7 +58,7 @@ public final class NovaTAB extends JavaPlugin implements Listener {
     }
 
     private static Component titleLine() {
-        int padding = 23;
+        int padding = 11;
         return glyph(LEFT)
                 .append(glyph(FRAME_SPACE.repeat(padding)))
                 .append(gradient("NOVA SMP"))
