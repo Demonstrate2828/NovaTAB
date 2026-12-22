@@ -1,0 +1,6 @@
+name: NovaTAB
+version: 1.0.0
+main: space.nova.tab.NovaTAB
+api-version: '1.21.11'
+author: NOVA SMP
+description: Minimalist NOVA SMP tab list styling.
