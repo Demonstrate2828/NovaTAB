@@ -5,14 +5,14 @@ root = Path("resource-pack")
 texture = root / "assets/nova/textures/font/nova_mark.png"
 texture.parent.mkdir(parents=True, exist_ok=True)
 
-# Small transparent violet diamond glyph, generated without external dependencies.
+# Small transparent neutral-gray diamond glyph, generated without external dependencies.
 w = h = 8
 pixels = []
 for y in range(h):
     row = bytearray([0])
     for x in range(w):
         inside = abs(x - 3.5) + abs(y - 3.5) <= 3.5
-        row.extend((167, 139, 250, 255) if inside else (0, 0, 0, 0))
+        row.extend((160, 160, 160, 255) if inside else (0, 0, 0, 0))
     pixels.append(bytes(row))
 def chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
