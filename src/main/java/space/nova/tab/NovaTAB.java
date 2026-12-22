@@ -12,6 +12,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class NovaTAB extends JavaPlugin implements Listener {
     private static final int[] GRADIENT = {0xF2E4D5, 0xE7B5A7, 0xD97770, 0xC94B4B, 0x8F252B};
+    private static final String RULE = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
 
     private static Component gradient(String text) {
         int[] chars = text.codePoints().toArray();
@@ -31,7 +32,24 @@ public final class NovaTAB extends JavaPlugin implements Listener {
         return result;
     }
 
-    private static final Component HEADER = Component.text("  ").append(gradient("NOVA SMP")).append(Component.text("  "));
+    private static Component header() {
+        return Component.text(" \n")
+                .append(gradient("          NOVA SMP          "))
+                .append(Component.text("\n"))
+                .append(Component.text("       SURVIVAL NETWORK       ", TextColor.color(0xE7B5A7)))
+                .append(Component.text("\n"))
+                .append(gradient(" " + RULE + " "));
+    }
+
+    private static Component footer(int online, int maximum) {
+        return gradient(" " + RULE + " ")
+                .append(Component.text("\n"))
+                .append(Component.text("          ONLINE  ", TextColor.color(0xF2E4D5)))
+                .append(Component.text(online + " / " + maximum, TextColor.color(0xC94B4B)))
+                .append(Component.text("\n"))
+                .append(Component.text(" " + RULE + " ", TextColor.color(0xD97770)))
+                .append(Component.text("\n "));
+    }
 
     @Override
     public void onEnable() {
@@ -40,15 +58,23 @@ public final class NovaTAB extends JavaPlugin implements Listener {
         getLogger().info("NovaTAB enabled.");
     }
 
-    @EventHandler public void onJoin(PlayerJoinEvent event) { Bukkit.getScheduler().runTask(this, this::refreshAll); }
-    @EventHandler public void onQuit(PlayerQuitEvent event) { Bukkit.getScheduler().runTask(this, this::refreshAll); }
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Bukkit.getScheduler().runTask(this, this::refreshAll);
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        Bukkit.getScheduler().runTask(this, this::refreshAll);
+    }
 
     private void refreshAll() {
         int online = Bukkit.getOnlinePlayers().size();
         int maximum = Bukkit.getMaxPlayers();
-        Component footer = gradient("ONLINE  " + online + "/" + maximum);
+        Component header = header();
+        Component footer = footer(online, maximum);
         for (Player player : Bukkit.getOnlinePlayers()) {
-            player.sendPlayerListHeaderAndFooter(HEADER, footer);
+            player.sendPlayerListHeaderAndFooter(header, footer);
             player.playerListName(gradient(player.getName()));
         }
     }
