@@ -8,12 +8,16 @@ GitHub Actions builds the plugin JAR and resource-pack ZIP and attaches both fil
 
 ## Design
 
-- Wider multiline NOVA SMP header and footer to give the vanilla TAB panel more visual breathing room
-- Cream-to-red gradient: `#F2E4D5`, `#E7B5A7`, `#D97770`, `#C94B4B`, `#8F252B`
-- Clear online counter and gradient player names
-- No ranks, admin badges, or privileged player labels
-- Matching resource pack for supported custom font glyphs
+- Framed TAB treatment built from custom bitmap font glyphs in the matching resource pack
+- Cream frame with restrained dusty-red corner and rule accents
+- Centered `NOVA SMP` title with the NOVA cream-to-red gradient
+- Cream player names with matching left/right frame rails
+- No ranks, admin badges, counters, or extra promotional text
+
+## Install
+
+Install the plugin JAR on the Paper server and distribute the matching resource pack ZIP to players. The custom frame glyphs require the resource pack to be enabled.
 
 ## Vanilla TAB limitations
 
-The vanilla client controls the TAB background, placement, and player-row layout. A server plugin can style header, footer, and player names, and a resource pack can provide fonts and glyphs, but it cannot freely resize or reposition the complete TAB window. The longer header/footer lines are used to make the panel wider without pretending the client layout is fully customizable.
+The vanilla client still controls the TAB background, placement, and player-row layout. This design creates a framed visual treatment using header/footer text and custom font glyphs; it does not replace the client's native background or provide arbitrary window resizing.
