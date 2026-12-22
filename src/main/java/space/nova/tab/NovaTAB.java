@@ -1,6 +1,5 @@
 package space.nova.tab;
 
-import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
@@ -12,9 +11,9 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class NovaTAB extends JavaPlugin implements Listener {
-    private static final Component HEADER = Component.text(String.valueOf((char) 0xE000), NamedTextColor.GRAY)
-            .font(Key.key("nova", "default"))
-            .append(Component.text("  NOVA", NamedTextColor.WHITE))
+    // Use standard text only: custom Java font glyphs render as missing-character boxes
+    // on clients that do not support the server resource-pack font provider (including Bedrock).
+    private static final Component HEADER = Component.text("NOVA", NamedTextColor.WHITE)
             .append(Component.text(" SMP", NamedTextColor.GRAY));
 
     @Override
