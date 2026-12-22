@@ -1,5 +1,6 @@
 package space.nova.tab;
 
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -13,7 +14,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class NovaTAB extends JavaPlugin implements Listener {
     private static final TextColor VIOLET = TextColor.color(0xA78BFA);
-    private static final Component HEADER = Component.text("NOVA", VIOLET)
+    private static final Component HEADER = Component.text("\\uE000", VIOLET)
+            .font(Key.key("nova", "default"))
+            .append(Component.text("  NOVA", VIOLET))
             .append(Component.text(" SMP", NamedTextColor.WHITE));
 
     @Override
