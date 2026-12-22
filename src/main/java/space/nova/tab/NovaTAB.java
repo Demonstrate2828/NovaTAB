@@ -11,10 +11,11 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class NovaTAB extends JavaPlugin implements Listener {
-    // Use standard text only: custom Java font glyphs render as missing-character boxes
-    // on clients that do not support the server resource-pack font provider (including Bedrock).
-    private static final Component HEADER = Component.text("NOVA", NamedTextColor.WHITE)
-            .append(Component.text(" SMP", NamedTextColor.GRAY));
+    // Em spaces add breathing room and make the vanilla player list wider.
+    private static final Component HEADER = Component.text("\u2003\u2003", NamedTextColor.WHITE)
+            .append(Component.text("NOVA", NamedTextColor.WHITE))
+            .append(Component.text(" SMP", NamedTextColor.GRAY))
+            .append(Component.text("\u2003\u2003", NamedTextColor.WHITE));
 
     @Override
     public void onEnable() {
@@ -36,8 +37,9 @@ public final class NovaTAB extends JavaPlugin implements Listener {
     private void refreshAll() {
         int online = Bukkit.getOnlinePlayers().size();
         int maximum = Bukkit.getMaxPlayers();
-        Component footer = Component.text("ONLINE  ", NamedTextColor.GRAY)
-                .append(Component.text(online + "/" + maximum, NamedTextColor.WHITE));
+        Component footer = Component.text("\u2003\u2003ONLINE  ", NamedTextColor.GRAY)
+                .append(Component.text(online + "/" + maximum, NamedTextColor.WHITE))
+                .append(Component.text("\u2003\u2003", NamedTextColor.GRAY));
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             player.sendPlayerListHeaderAndFooter(HEADER, footer);
