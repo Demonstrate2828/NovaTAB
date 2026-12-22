@@ -26,6 +26,15 @@ jobs:
         run: gradle clean build
       - name: Build resource pack ZIP
         run: python3 tools/build_resource_pack.py
+      - name: Generate resource pack SHA-1
+        id: resource-pack-hash
+        shell: bash
+        run: |
+          HASH="$(sha1sum build/NOVA-ResourcePack-1.0.0.zip | awk '{print $1}')"
+          echo "$HASH" > build/NOVA-ResourcePack-1.0.0.zip.sha1
+          echo "sha1=$HASH" >> "$GITHUB_OUTPUT"
+          echo "## Resource pack SHA-1" >> "$GITHUB_STEP_SUMMARY"
+          echo "`$HASH`" >> "$GITHUB_STEP_SUMMARY"
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:
@@ -37,3 +46,4 @@ jobs:
           files: |
             build/libs/NovaTAB-1.0.0.jar
             build/NOVA-ResourcePack-1.0.0.zip
+            build/NOVA-ResourcePack-1.0.0.zip.sha1
