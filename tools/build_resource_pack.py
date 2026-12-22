@@ -2,10 +2,10 @@ from pathlib import Path
 import struct, zlib, zipfile
 
 root = Path("resource-pack")
-texture = root / "assets/minecraft/textures/font/nova_mark.png"
+texture = root / "assets/nova/textures/font/nova_mark.png"
 texture.parent.mkdir(parents=True, exist_ok=True)
 
-# Tiny transparent 8x8 NOVA-inspired violet diamond mark.
+# Small transparent violet diamond glyph, generated without external dependencies.
 w = h = 8
 pixels = []
 for y in range(h):
@@ -16,7 +16,7 @@ for y in range(h):
     pixels.append(bytes(row))
 def chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
-png = b"\\x89PNG\\r\\n\\x1a\\n" + chunk(b"IHDR", struct.pack(">2I5B", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"".join(pixels))) + chunk(b"IEND", b"")
+png = bytes.fromhex("89504e470d0a1a0a") + chunk(b"IHDR", struct.pack(">2I5B", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"".join(pixels))) + chunk(b"IEND", b"")
 texture.write_bytes(png)
 
 out = Path("build/NOVA-ResourcePack-1.0.0.zip")
