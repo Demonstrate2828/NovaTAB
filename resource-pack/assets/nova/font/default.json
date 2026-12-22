@@ -2,10 +2,12 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "nova:font/nova_mark.png",
+      "file": "nova:font/nova_frame.png",
       "ascent": 7,
       "height": 8,
-      "chars": [""]
+      "chars": [
+        ""
+      ]
     }
   ]
 }
