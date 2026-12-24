@@ -42,7 +42,7 @@ public final class NovaTAB extends JavaPlugin implements Listener {
         TextColor red = TextColor.color(0xD97770);
         return Component.text("\n")
                 .append(Component.text("Онлайн: ", muted))
-                .append(Component.text(Bukkit.getOnlinePlayers().size(), cream))
+                .append(Component.text(Integer.toString(Bukkit.getOnlinePlayers().size()), cream))
                 .append(Component.text("   |   ", red))
                 .append(Component.text("Пинг: ", muted)
                         .append(Component.text(Math.max(0, player.getPing()) + " мс", cream)))
