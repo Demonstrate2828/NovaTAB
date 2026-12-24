@@ -36,8 +36,17 @@ public final class NovaTAB extends JavaPlugin implements Listener {
                 .append(Component.text("\n\n"));
     }
 
-    private static Component footer() {
-        return Component.text("\n");
+    private static Component footer(Player player) {
+        TextColor muted = TextColor.color(0xB9AAA4);
+        TextColor cream = TextColor.color(0xF2E4D5);
+        TextColor red = TextColor.color(0xD97770);
+        return Component.text("\n")
+                .append(Component.text("Онлайн: ", muted))
+                .append(Component.text(Bukkit.getOnlinePlayers().size(), cream))
+                .append(Component.text("   |   ", red))
+                .append(Component.text("Пинг: ", muted)
+                        .append(Component.text(Math.max(0, player.getPing()) + " мс", cream)))
+                .append(Component.text("\n"));
     }
 
     @Override
@@ -59,9 +68,8 @@ public final class NovaTAB extends JavaPlugin implements Listener {
 
     private void refreshAll() {
         Component header = header();
-        Component footer = footer();
         for (Player player : Bukkit.getOnlinePlayers()) {
-            player.sendPlayerListHeaderAndFooter(header, footer);
+            player.sendPlayerListHeaderAndFooter(header, footer(player));
             player.playerListName(Component.text(player.getName(), TextColor.color(0xF2E4D5)));
         }
     }
